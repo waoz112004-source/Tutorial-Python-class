@@ -1,0 +1,1403 @@
+# Tutorial de Python
+
+Este es un Jupyter Notebook que demuestra como usar los elementos básicos de Python.
+
+## 1. Variables y Tipo de Datos Básicos
+
+Las **variables** en Python son como etiquetas que asignamos a datos o información que deseamos almacenar y usar posteriormente.
+
+Estas etiquetas deben seguir ciertas normas:
+
+- Las etiquetas son textos con carácteres alfa-numéricos y el caracter "_"
+- No pueden comenzar por números ni por "_"
+- Se distinguen las minúsculas de las mayúsculas
+- No se deben usar palabras "reservadas" de Python (como "if", "print", etc.)
+- Se sugiere usar etiquetas descriptivas o alusivas al contenido de la variable
+
+```python
+# Ejemplo de uso/declaración de variables en Python
+# Patrón: nombre_variable = valor
+# nombre = "Juan"
+# edad = 30
+# altura = 1.75
+```
+
+### 1.0. Crear e Imprimir Variables
+
+### 1.1 Variables Numéricas: Integers & Floats
+
+```python
+# Estas son variables enteras
+edad_persona = 25
+numero_hijos = 2
+anios_experiencia = 5
+
+# Estas son variables de punto flotante (decimales)
+altura_persona = 1.80
+peso_persona = 75.5
+saldo_bancario = -1500.0
+```
+
+```python
+# Y podemos ver el contenido de las variables simplemente escribiendo su nombre en una celda
+edad_persona
+```
+
+```python
+# Una forma alternativa de imprimir el contenido de una variable es
+# usando la función print()
+print(edad_persona)
+```
+
+```python
+# Sin embargo, al imprimir así solo vemos el valor de la última variable
+edad_persona
+numero_hijos
+anios_experiencia
+```
+
+```python
+# Si queremos imprimir todas las variables, debemos usar la función print() para cada una
+print(edad_persona)
+print(numero_hijos)
+print(anios_experiencia)
+print(altura_persona)
+print(peso_persona)
+print(saldo_bancario)
+```
+
+```python
+# En caso de querer imprimir las variables con algún texto descriptivo
+# podemos usar f-strings para formatear la salida de manera más legible
+print("A continuación se muestran los datos de la persona:")
+print(f"Edad de la persona: {edad_persona} años")
+print(f"Número de hijos: {numero_hijos}")
+print(f"Años de experiencia: {anios_experiencia}")
+print(f"Altura de la persona: {altura_persona} metros")
+print(f"Peso de la persona: {peso_persona} kilogramos")
+print(f"Saldo bancario: ${saldo_bancario}")
+```
+
+```python
+# Así creamos y luego borramos una variable
+variable_temporal = -100.1
+variable_temporal
+```
+
+```python
+# Ahora borramos la variable usando del
+# patrón: del nombre_variable_1 nombre_variable_2 ...
+del variable_temporal
+# Si intentamos acceder a la variable después de borrarla, obtendremos un error
+variable_temporal
+```
+
+```python
+# Así podemos chequear el tipo de dato de una variable usando la función type()
+print(type(edad_persona))  # Salida: <class 'int'>
+print(type(numero_hijos))  # Salida: <class 'int'>
+print(type(anios_experiencia))  # Salida: <class 'int'>
+print(type(altura_persona))  # Salida: <class 'float'>
+print(type(peso_persona))  # Salida: <class 'float'>
+print(type(saldo_bancario))  # Salida: <class 'float'>
+```
+
+### 1.2. Textos o Cadenas de Carácteres: Strings
+
+```python
+# Los textos se declaran usando comillas simples o dobles
+nombre_persona = "Juan" # Estas son las comillas dobles
+nombre_persona
+```
+
+```python
+apellido_persona = 'Pérez' # Estas son las comillas simples
+apellido_persona
+```
+
+```python
+# Veamos ahora el tipo de dato de estas variables de texto
+print(type(nombre_persona))  # Salida: <class 'str'>
+print(type(apellido_persona))  # Salida: <class 'str'>
+```
+
+### 1.3. Variables Booleanas: Bool
+
+```python
+# Estas variables almacena un estado que puede ser verdadero o falso
+es_estudiante = True # Este es un estado verdadero
+tiene_licencia_conducir = False # Este es un estado falso
+```
+
+```python
+# A continuación las imprimimos para ver su contenido
+print(f"¿Es estudiante? {es_estudiante}")
+print(f"¿Tiene licencia de conducir? {tiene_licencia_conducir}")
+```
+
+## 2. Operaciones sobre Tipos de Datos
+
+### 2.1. Numéricos
+
+```python
+# Las variables numéricas se pueden usar para hacer operaciones matemáticas
+# usuales: suma, resta, multiplicación, división, etc.
+suma_edades = edad_persona + 5
+print(f"Edad de la persona dentro de 5 años: {suma_edades} años")
+```
+
+```python
+saldo_nuevo = saldo_bancario + 500
+print(f"Saldo bancario después de depositar $500: ${saldo_nuevo}")
+```
+
+```python
+# en cualquier caso este tipo de operaciones no suele
+# modificar el tipo de dato inicial de las variables involucradas
+print(type(suma_edades))  # Salida: <class 'int'>
+print(type(saldo_nuevo))  # Salida: <class 'float'>
+```
+
+### 2.2. Operaciones Lógicas
+
+```python
+# Ciertos tipos de operaciones "lógicas" nos permiten
+# obtener resultados booleanos (True o False):
+# >, >=, <, <=, ==, !=, etc.
+tiene_hijos = numero_hijos > 0
+saldo_no_nulo = saldo_bancario >= 0
+es_menor_de_edad = edad_persona < 18
+no_mas_de_5_anios_antiguedad = anios_experiencia <= 5
+se_llama_juan = nombre_persona == "Juan" # == es el operador de "igual a"
+no_se_apellida_ramirez = apellido_persona != "Ramírez" # != es el operador de "diferente a"
+```
+
+```python
+# Imprimimos los resultados de estas operaciones lógicas
+print(f"¿Tiene hijos? {tiene_hijos}")
+print(f"¿El saldo bancario es no nulo? {saldo_no_nulo}")
+print(f"¿Es menor de edad? {es_menor_de_edad}")
+print(f"¿Tiene no más de 5 años de antigüedad? {no_mas_de_5_anios_antiguedad}")
+print(f"¿Se llama Juan? {se_llama_juan}")
+print(f"¿No se apellida Ramírez? {no_se_apellida_ramirez}")
+```
+
+```python
+# Los operadores lógicos también se pueden combinar
+# usando "and" ("&"), "or" ("|"), "not" ("~")
+es_joven_y_sin_hijos = (edad_persona < 18) and (numero_hijos == 0)
+es_joven_y_sin_hijos
+```
+
+```python
+tiene_ingresos_altos_o_ha_sido_empleado = (saldo_bancario > 10000) or (anios_experiencia > 0)
+tiene_ingresos_altos_o_ha_sido_empleado
+```
+
+```python
+no_es_joven = not (edad_persona < 18) # not (30 < 18) -> not False -> True
+no_es_joven
+```
+
+```python
+# Verificar si una variable es de un tipo específico
+# de datos usando: isinstance(variable, tipo_dato)
+print(isinstance(edad_persona, int))  # Salida: True
+print(isinstance(nombre_persona, str))  # Salida: True
+print(isinstance(es_estudiante, bool))  # Salida: True
+print(isinstance(saldo_bancario, float))  # Salida: True
+```
+
+### 2.3. Textos
+
+```python
+nombre_completo = nombre_persona + "_" + apellido_persona
+print(f"Nombre completo de la persona: {nombre_completo}")
+```
+
+## 3. Conversión Básica entre Tipos de Variables
+
+### 3.1. Conversión a Textos: str
+
+```python
+numero_celular = 3123456789
+type(numero_celular)  # Salida: <class 'int'>
+```
+
+```python
+# conversión de enteros a strings usando str()
+numero_celular_str = str(numero_celular)
+numero_celular_str
+```
+
+```python
+# verifiquemos el tipo de dato después de la conversión
+print(type(numero_celular_str))  # Salida: <class 'str'>
+```
+
+```python
+# conversión de flotantes a strings usando str()
+saldo_bancario_str = str(saldo_bancario)
+saldo_bancario_str  # Salida: "-1500.0"
+```
+
+```python
+# verifiquemos el tipo de dato después de la conversión
+print(type(saldo_bancario_str))  # Salida: <class 'str'>
+```
+
+```python
+# conversión de booleanos a strings usando str()
+es_estudiante_str = str(es_estudiante)
+es_estudiante_str  # Salida: "True"
+```
+
+```python
+# verifiquemos el tipo de dato después de la conversión
+print(type(es_estudiante_str))  # Salida: <class 'str'>
+```
+
+### 3.2. Conversión a Enteros
+
+```python
+# conversión de flotantes a enteros usando int()
+print(f"Saldo bancario original: {saldo_bancario}")
+saldo_bancario_int = int(saldo_bancario)
+print(f"Saldo bancario convertido a entero: {saldo_bancario_int}")
+```
+
+```python
+# conversión de booleanos a enteros usando int()
+print(f"Valor original: {es_estudiante}")
+es_estudiante_int = int(es_estudiante)
+print(f"Valor convertido a entero: {es_estudiante_int}")
+```
+
+```python
+# conversación de textos a enteros usando int()
+numero_celular_str = "3123456789"
+int(numero_celular_str)  # Salida: 3123456789
+```
+
+```python
+# conversión de textos a enteros usando int()
+dato_anomalo = "no es un número"
+int(dato_anomalo)  # Esto generará un error
+```
+
+### 3.3. Conversión a Flotantes
+
+```python
+# conversión de enteros a flotantes usando float()
+numero_celular_float = float(numero_celular)
+print(f"Número de celular original: {numero_celular}")
+print(f"Número de celular convertido a flotante: {numero_celular_float}")
+```
+
+```python
+# conversión de booleanos a flotantes usando float()
+es_estudiante_float = float(es_estudiante)
+print(f"Valor original: {es_estudiante}")
+print(f"Valor convertido a flotante: {es_estudiante_float}")
+```
+
+```python
+# conversión de textos a flotantes usando float()
+precio_producto_str = "19.99"
+precio_producto_float = float(precio_producto_str)
+precio_producto_float
+```
+
+```python
+# conversión de textos a flotantes usando float()
+dato_anomalo_float = "no es un número"
+float(dato_anomalo_float)  # Esto generará un error
+```
+
+## 4. Breve Introducción a Clases, Objetos, Atributos y Métodos
+
+Las **clases** son *plantillas* que nos permiten crear **objetos** y estos son una **instancia** (ejemplo o algo derivado) de una clase.
+
+Las clases definen **atributos** y **métodos** que los objetos pueden tener.
+Por ejemplo, la clase **str** define como se comportan los textos en Python
+y permite crear objetos de ese tipo.
+
+Los metodos son como **acciones** que se pueden aplicar sobre los objetos y los atributos vienen siendo **cualidades** de estos últimos.
+
+Si consideramos un objeto como un **sustantivo**, entonces los métodos son **verbos** y los atributos son **cualidades** de estos.
+
+```python
+# Verificar el tipo de dato de una variable
+print(type(nombre_completo))  # Salida: <class 'str'>
+```
+
+```python
+# Los métodos definidos para una clase se escriben con el formato: variable.metodo()
+# Estos son algunos métodos comunes para variables de tipo string:
+print(nombre_completo.upper())  # Convierte el texto a mayúsculas
+print(nombre_completo.lower())  # Convierte el texto a minúsculas
+print(nombre_completo.title())  # Convierte el texto a formato título (primera letra de cada palabra en mayúscula)
+print(nombre_completo.capitalize())  # Convierte la primera letra del texto a mayúscula y el resto a minúscula
+print(nombre_completo.startswith("Juan"))  # Verifica si el texto comienza con "Juan"
+print(nombre_completo.endswith("Pérez"))  # Verifica si el texto termina con "Pérez"
+print(nombre_completo.isalpha())  # Verifica si el texto solo contiene letras (sin espacios ni caracteres especiales)
+print(nombre_completo.replace("_", " "))  # Reemplaza los guiones bajos por espacios
+print(nombre_completo.split("_"))  # Divide el texto en una lista usando el guión bajo como separador
+```
+
+```python
+# Los atributos son características o propiedades de una variable que nos permiten acceder
+# a información adicional sobre ella.
+# formato: variable.atributo
+```
+
+## 5. Estructuras de Datos Fundamentales
+
+Las estructuras de datos fundamentales en Python son:
+- Tupla
+- Lista
+- Conjunto
+- Diccionario
+
+Estas estructuras nos permiten almacenar "colecciones" de datos en una misma variable.
+
+### 5.1. Tupla
+
+Este es una estructura **inmutable** y ordenada de almacenamiento de datos.  
+Esto es, una vez creada una tupla no podremos modificar su contenido.
+
+A continuación crearemos algunas tuplas:
+
+```python
+ids_productos = (101, 102, 103, 104, 105)
+ids_productos
+```
+
+```python
+municipios_valle_aburra = ("Medellín", "Bello", "Itagüí", "Envigado", "Sabaneta")
+municipios_valle_aburra
+```
+
+```python
+tupla_anidada = (ids_productos, municipios_valle_aburra)
+tupla_anidada
+```
+
+```python
+tupla_vacia = ()
+tupla_vacia
+```
+
+Entre los pocos métodos que podemos aplicar sobre una tupla está el siguiente:
+
+```python
+clientes_atendidos = ("Juan", "María", "Carlos", "Juan", "Luis")
+clientes_atendidos.count("Juan")  # Cuenta cuántas veces aparece "Juan" en la tupla
+```
+
+A veces se hace necesario "desempacar" el contenido de una tupla (u otros tipos de colecciones) y se hace de la siguiente manera:
+
+```python
+datos_cliente = ("Juan", "Ramírez", 3001234567)
+nombre, apellido, telefono = datos_cliente
+print(f"Nombre: {nombre}")
+print(f"Apellido: {apellido}")
+print(f"Teléfono: {telefono}")
+```
+
+Si se hace necesario, el número de elementos de una tupla (u otras colecciones) se puede contabilizar de la siguiente manera:
+
+```python
+len(datos_cliente)  # Devuelve el número de elementos en la tupla datos_cliente
+```
+
+### 5.2. Listas
+
+Esta estructura se asemeja en las tuplas pero si puede ser alterada luego de crearse:
+
+```python
+clientes_semana = ["Ana", "Luis", "María", "Carlos", "Luis"]
+clientes_semana
+```
+
+```python
+clientes_fin_semana = ["Pedro", "Lucía", "Andrés", "Sofía", "Diego"]
+clientes_fin_semana
+```
+
+Dado que las listas si son *mutable* podemos hacer lo siguiente:
+
+```python
+# Agrega un item al final de la lista
+# Este método modifica la lista "in situ", es decir,
+# no devuelve una nueva lista sino que modifica la
+# lista original
+clientes_semana.append("Andrés")
+clientes_semana
+```
+
+```python
+clientes_semana.append(["Cristian", "Maria"]) # Agrega una lista como un solo item al final
+clientes_semana
+```
+
+```python
+clientes_semana.remove("Luis")  # Elimina el primer item que coincida con "Luis"
+clientes_semana
+```
+
+```python
+clientes_semana.remove(["Cristian", "Maria"]) # Elimina un item de la lista
+clientes_semana
+```
+
+```python
+# Para combinar dos listas, podemos usar el operador de suma (+)
+clientes_semana = clientes_semana + clientes_fin_semana
+clientes_semana
+```
+
+```python
+clientes_recurrentes = ["Ana", "Carlos", "Andrés"]
+clientes_esporadicos = ["Pedro", "Lucía", "Sofía", "Diego"]
+# Agrega los elementos de clientes_esporadicos al final de clientes_recurrentes
+# Esto es equivalente a:
+# clientes_recurrentes = clientes_recurrentes + clientes_esporadicos
+clientes_recurrentes.extend(clientes_esporadicos)
+clientes_recurrentes
+```
+
+```python
+clientes_esporadicos.insert(2, "María")  # Inserta "María" en la posición 2 (tercer lugar)
+clientes_esporadicos
+```
+
+```python
+clientes_esporadicos.pop(2)  # Elimina el item en la posición 2 (tercer lugar)
+clientes_esporadicos
+```
+
+```python
+lista_vacia = []
+lista_vacia
+```
+
+```python
+dias_semana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+dias_semana.sort()  # Ordena la lista alfabéticamente en orden ascendente
+dias_semana
+```
+
+```python
+codigos_inventario = [1001, 1005, 1003, 1002, 1004]
+codigos_inventario.sort(reverse=True)  # Ordena la lista numéricamente en orden descendente
+codigos_inventario
+```
+
+Importancia del uso del método `copy()`:
+
+```python
+# Definimos una lista inicial
+dias_semana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+print(f"Lista original: {dias_semana}")
+
+# Suponemos que copiamos esta lista a otra variable
+dias_semana_2 = dias_semana
+print(f"Lista supuestamente copiada: {dias_semana_2}")
+```
+
+```python
+dias_semana_2.append("Sábado")  # Agrega "Sábado" a la lista dias_semana_2
+print(f"Estado actual de lista supuestamente copiada: {dias_semana_2}")
+print(f"Estado actual de lista original: {dias_semana}")
+```
+
+```python
+# Para evitar este problema, debemos crear una copia de la lista original
+dias_semana_3 = dias_semana.copy()
+
+# Alteramos la lista copiada
+dias_semana_3.append("Domingo")
+
+# Comparamos el estado de las listas después de la alteración
+print(f"Estado actual de lista original: {dias_semana}")
+print(f"Estado actual de lista copiada correctamente: {dias_semana_3}")
+```
+
+### 5.3. Conjuntos
+
+Los conjuntos en Python son colecciones **mutables**, **sin orden implicito** y sin **elemementos repetidos**.
+
+```python
+ids_productos = {"ID1234", "ID5678", "ID9012"}
+ids_productos
+```
+
+```python
+conjunto_vacio = set()
+conjunto_vacio
+```
+
+```python
+# Lista con items repetidos
+productos_vendidos = [
+    "Producto A", "Producto B", "Producto C", "Producto A", "Producto B"
+]
+# Al convertir esta lista a un conjunto, se eliminarán los items repetidos
+productos_unicos_vendidos = list(set(productos_vendidos))
+productos_unicos_vendidos
+```
+
+```python
+ids_productos.add("ID3456")  # Agrega un nuevo ID al conjunto
+ids_productos
+```
+
+```python
+inventario_ayer = {"ID1234", "ID5678", "ID9012"}
+inventario_hoy = {"ID5678", "ID9012", "ID3456"}
+
+# productos en común entre inventario_ayer e inventario_hoy (intersección)
+print(inventario_ayer.intersection(inventario_hoy))
+
+# inventario total de productos entre inventario_ayer e inventario_hoy (unión: ayer + hoy - productos en común)
+print(inventario_ayer.union(inventario_hoy))
+
+# productos que estaban en inventario_ayer pero no en inventario_hoy (diferencia: ayer - hoy)
+print(inventario_ayer.difference(inventario_hoy))
+
+# productos que están en inventario_hoy pero no en inventario_ayer (diferencia: hoy - ayer)
+print(inventario_hoy.difference(inventario_ayer))
+```
+
+### 5.4. Diccionarios
+
+Son estructuras donde los datos se almacenan usando pares de "clave" y "valor".
+
+En un diccionario solo se permiten claves (o entradas) distintas pero en cada una de ellas se pueden almacenar distintos valores.
+
+Las claves (o entradas) no tienen un orden específico pero si los valores que almacenan.
+
+```python
+# patrón 1: nombre_variable = {"clave1": valor1, "clave2": valor2, ...}
+datos_cliente = {
+    "nombre": "Maria",
+    "apellido": "Aguilar",
+    "edad": 30,
+    "correo_electronico": "maria.aguilar@example.com"
+}
+datos_cliente
+```
+
+```python
+# patrón 2: nombre_variable = dict(clave1=valor1, clave2=valor2, ...)
+datos_cliente_2 = dict(
+    nombre="Carlos",
+    apellido="Gómez",
+    edad=28,
+    correo_electronico="carlos.gomez@correo.com"
+)
+datos_cliente_2
+```
+
+```python
+diccionario_vacio = dict()
+diccionario_vacio
+```
+
+```python
+datos_empleado = {
+    "nombre": "Valeria",
+    "apellido": "Rojas",
+    "skils": ["python", "sql", "aws"]
+}
+datos_empleado
+```
+
+```python
+datos_personas = {
+    'ID1234': {'nombre': 'Juan', 'edad': 30, 'ciudad': 'Medellín'},
+    'ID5678': {'nombre': 'María', 'edad': 25, 'ciudad': 'Bello'},
+    'ID9012': {'nombre': 'Carlos', 'edad': 35, 'ciudad': 'Itagüí'}
+}
+datos_personas
+```
+
+A continuación se demuestra el uso de algunos métodos comunes para los diccionarios:
+
+```python
+# Consultar las entradas/llaves de un diccionario
+datos_empleado.keys()
+```
+
+```python
+# Consultar los valores almacenados en cada entrada/llave del diccionario
+datos_empleado.values()
+```
+
+```python
+# Consultar el contenido del diccionario como una colección de tuplas
+datos_empleado.items()
+```
+
+```python
+# Consultar el contenido de una llave/entrada en especial y si no existe
+# se puede retornar un valor por defecto
+datos_empleado.get("area_negocio", "por definir")
+```
+
+```python
+# Agregar entradas y valores nuevos a un diccionario
+datos_empleado.update(
+    {"area_negocio": "analytics", "jornada": "diurna"}
+)
+datos_empleado
+```
+
+```python
+# Remover una entrada de un diccionario
+datos_empleado.pop("jornada")
+datos_empleado
+```
+
+## 6. Indexación y Manipulación de Estructuras de Datos
+
+- Podemos acceder a los datos dentro de las estructuras básicas usando:
+    - "índices" posicionales enteros
+    - rangos de estos índices
+    - entradas posicionales (diccionarios)
+- Los índices posicionales enteros comienzan en 0
+- Además de acceder a la información también podemos modificarla usando estos índices
+
+### 6.1. Accediendo a la Información
+
+#### Posiciones Individuales
+
+```python
+lista_1 = ["a", "b", "c", "d", "e", "f"]
+tupla_1 = ("g", "h", "i", "j", "k")
+set_1 = {"l", "m", "n", "p"}
+dicc_1 = {
+    "entrada_1": "valor_1",
+    "entrada_2": "valor_2",
+    "entrada_3": "valor_3"
+}
+```
+
+```python
+# Posición inicial de las estructuras
+print(lista_1[0])
+print(tupla_1[0])
+# print(set_1[0])  # los conjuntos no se pueden indexar
+```
+
+```python
+# Segunda posición de las estructuras
+print(lista_1[1])
+print(tupla_1[1])
+```
+
+```python
+# Acceder a posición no existente de las estructuras genera error
+print(lista_1[10])
+print(tupla_1[10])
+```
+
+```python
+# Última posición
+print(lista_1[-1])
+print(tupla_1[-1])
+```
+
+```python
+# Penúltima posición
+print(lista_1[-2])
+print(tupla_1[-2])
+```
+
+```python
+# Para los diccionarios, accedemos con el nombre de las entradas
+dicc_1["entrada_2"]
+```
+
+#### Rangos de Posiciones
+
+```python
+# patrón de acceso mediante rangos
+# lista/tupla[posic_inic:posic_fin_no_incluida]
+# lista/tupla[posic_inic:posic_fin_no_incluida:step]
+```
+
+```python
+lista_1[0:3]  # posición inicial a cuarta sin incluirla: 0-1-2
+```
+
+```python
+tupla_1[:2]  # posiciones: 0-1, no incluye 2
+```
+
+```python
+lista_1[2:5]  # posiciones: 2-3-4
+```
+
+```python
+lista_1[::1]  # posiciones: 0-1-...-última de 1 en 1
+```
+
+```python
+lista_1[::2]  # posiciones: 0-1-...-última de 2 en 2
+```
+
+```python
+lista_1[1::2]  # posiciones: 1-...-última de 2 en 2
+```
+
+```python
+tupla_1[2:4:2]  # posiciones: 2-3, de 2 en 2
+```
+
+```python
+lista_1[::-1]  # retorna el contenido en orden inverso
+```
+
+### 6.2. Modificar Información
+
+#### Posiciones Individuales
+
+```python
+# patrón:
+# estructura[posición] = nuevo_valor
+```
+
+```python
+# tuplas son inmutables
+tupla_1[0] = -1
+```
+
+```python
+lista_1[-1] = "z"
+lista_1
+```
+
+```python
+dicc_1["entrada_2"] = 1000
+dicc_1
+```
+
+#### Rangos de Posiciones
+
+```python
+lista_2 = [10, 20, 30, 40, 50, 60, 70]
+lista_2[0:3] = 0  # error: lado derecho debe definirse un item del mismo tamaño
+lista_2
+```
+
+```python
+lista_2 = [10, 20, 30, 40, 50, 60, 70]
+lista_2[0:3] = [0.1, 0.2, 0.3]
+lista_2
+```
+
+## 7. Estructuras de Control de Flujo
+
+El flujo de ejecución en Python es secuencial:
+- orden 1
+- orden 2
+- orden 3
+
+Las estructuras de control nos permiten alterar es ejecución tomando caminos alternativos:
+- orden 1
+    - estructura de control
+        - camino alterno 1
+            - orden A
+        - camino alterno 2
+            - orden B
+- orden 2
+
+O también realizando múltiples ejecuciones de un parte del código:
+- orden 1
+    - iteración
+        - orden 2
+        - orden 3
+- orden 4
+
+### 7.1. Estructura IF
+
+```python
+# Patrón:
+# orden 1
+# if condición_boleana:
+#   orden 2 <- se ejecuta si condición es VERDADERA
+#   ...
+# orden n
+```
+
+```python
+promedio = 4.5
+if promedio >= 4.5:
+    print("Se otorga beca!")
+```
+
+```python
+promedio = 4.0
+monitor = "no"
+
+if (promedio >= 4.5) or (monitor == "si"):
+    print("Se otorga beca!")
+```
+
+```python
+promedio = 4.8
+monitor = "no"
+
+print("antes")
+
+if (promedio >= 4.5) and (monitor == "si"):
+    print("Se otorga beca!")
+    
+print("después")
+```
+
+### 7.2. Estructura ELSE
+
+```python
+# Patrón:
+# orden 1
+# if condición_boleana:
+#   orden 2 <- se ejecuta si condición es VERDADERA
+#   ...
+# else:
+#   orden alternativa <- se ejecuta cuando condición es FALSA
+# orden n
+```
+
+```python
+promedio = 4.8
+monitor = "no"
+
+print("antes")
+
+if (promedio >= 4.5) and (monitor == "si"):
+    print("Se otorga beca!")
+else:
+    print("No se otorga beca!")
+    
+print("después")
+```
+
+### 7.3. Estructura ELIF
+
+```python
+# Patrón:
+# orden 1
+# if condición:
+#   orden 2 <- se ejecuta si condición es VERDADERA
+#   ...
+# elif condición:
+#   orden 10
+#   ...
+# elif condición:
+#   orden 20
+#   ...
+# else:
+#   orden por defecto <- se ejecuta cuando no se cumple nada lo de anterior
+# orden n
+```
+
+Tips de implementación:
+- Las condiciones deben ser mutuamente exclusivas
+- Las condiciones deben ser exhaustivas si es necesario
+- Las condiciones deben organizarse de la más usual a la menos usual
+
+```python
+promedio = 4.5
+monitor = "no"
+estrato = 1
+
+if promedio > 4.8:
+    print("Se otorga beca del 100!")
+elif (promedio > 4.3) & (monitor == "si"):
+    print("Se otorga beca del 80!")
+elif (promedio > 4.0) & (estrato < 3):
+    print("Se otorga beca del 50!")
+else:
+    print("No se otorga beca!")
+```
+
+```python
+# ruta_archivo = 's3::/bucket_empleados/lista_empleados.csv'
+
+# if ruta_archivo.startwith("s3"):
+#     download_file_from_s3(ruta_archivo)
+# else:
+#     load_file_from_disk(ruta_archivo)
+```
+
+### 7.4. Estructura FOR
+
+```python
+# ....
+# for <var_iteradora> in <iterable (lista, tupla, set, dicc)>:
+#   <ordenes a repetir>
+# ...
+```
+
+```python
+lista = [10, 20, 30, 40]
+for i in lista:  # i toma valores del iterable desde el comienzo y secuecialmente
+    print(i)
+```
+
+```python
+lista = [10, 20, 30, 40]
+suma = 0
+for valor in lista:  # i toma valores del iterable desde el comienzo y secuecialmente
+    suma = suma + valor  # suma acumulada
+    print(suma)
+```
+
+```python
+lista = [10, 20, 30, 40]
+for i in lista:  # se recorre el iterable pero no se usa i
+    print("Hola!")
+```
+
+```python
+lista = [10, 20, 30, 40]
+for _ in lista:  # se recorre el iterable y omitimos i
+    print("Hola")
+```
+
+```python
+nombres = ["martin", "valeria", "maria"]
+for nombre in nombres:
+    print(f"Hola! Soy {nombre}")
+```
+
+```python
+dict_skills = {
+    "python": "alto",
+    "powerbi": "bajo",
+    "aws": "medio"
+}
+
+for skill in dict_skills.keys():
+    print(f"Uno de mis skills es: {skill}")
+
+print("\n")
+
+for niveles in dict_skills.values():
+    print(f"Mis niveles son: {niveles}")
+
+print("\n")
+
+for key, value in dict_skills.items():  # item es un tupla (key, value)
+    print(f"Mi nivel de {key} es {value}")
+    
+```
+
+```python
+estudiantes = ["pedro", "juan", "maria"]
+programas = ["economía", "derecho", "ingeniería"]
+
+for estudiante, programa in zip(estudiantes, programas):
+    print(f"{estudiante} estudia {programa}")
+```
+
+```python
+palabras_in = [" holA", "Como ", " Te ", "llAmAs,", "?"]
+palabras_out = []
+
+for palabra in palabras_in:
+    palabra = palabra.strip().lower().replace(",", "")
+    palabras_out.append(palabra)
+    
+palabras_out
+```
+
+```python
+# uso de iterable como contador/habilitador de iteraciones
+# usando `range(valor_inicial, valor_final_sin_incluir,paso)`
+print(list(range(0, 10))) # genera valores del 0 al 9
+print(list(range(10, 20))) # genera valores del 10 al 19
+print(list(range(-1, 6, 2))) # genera valores del -1 al 6 de 2 en 2
+```
+
+```python
+for i in range(0, 5):  # usamos range para establecer 5 iteraciones
+    print(f"Iteración # {i}")
+```
+
+```python
+nombres = ["martin", "valeria", "maria"]
+for i, nombre in enumerate(nombres, start=1):
+    print(f"{i}) Hola! Soy {nombre}")
+```
+
+### 7.5. List Comprenhension
+
+```python
+palabras_in = [" holA", "Como ", " Te ", "llAmAs,", "?"]
+palabras_out = []
+
+for palabra in palabras_in:
+    palabra = palabra.strip().lower().replace(",", "")
+    palabras_out.append(palabra)
+    
+palabras_out
+```
+
+```python
+# Estrategia para iterar sobre una colección/iterable (lista, tupla, diccionario, etc)
+# y aplicar una función/procedimiento a cada elemento del iterable
+# Básicamente: entra iterable -> |Caja| -> sale iterable
+# Estructura general:
+# [<procedimiento(elemento)> for elemento in <iterable>]
+```
+
+```python
+lista_entrada = ["valeria", "martin", "maria"]
+[nombre for nombre in lista_entrada]
+```
+
+```python
+palabras_in = [" holA", "Como ", " Te ", "llAmAs,", "?"]
+palabras_out = [palabra.strip().lower().replace(",", "") for palabra in palabras_in]
+palabras_out
+```
+
+```python
+dicc_skills.items()
+```
+
+```python
+dicc_skills = {
+    "inglés": "b1",
+    "python": "alto",
+    "aws": "bajo"
+}
+
+# hint: <dict>.items() -> [(key1, value1), (key2, value2), ...]
+# receta: {<key>: <value> for <key, value> in <dict>.items()}
+
+{key.title(): value.title() for key, value in dicc_skills.items()}
+```
+
+```python
+pregrados = ["economía", "ingeniería", "derecho"]
+estudiantes = ["maria", "martin", "valeria"]
+
+{estudiante: pregrado for estudiante, pregrado in zip(pregrados, estudiantes)}
+```
+
+```python
+calificaciones = [3.5, 4.3, 2.5, 1.5, 4.9, 3.7]
+
+# se puede condicionar la salida del list-comprenhension
+# usando un IF
+# receta: [item for item in iterable if condition]
+[calificacion for calificacion in calificaciones if calificacion > 3.0]
+```
+
+```python
+calificaciones = [3.5, 4.3, 2.5, 1.5, 4.9, 3.7]
+
+# se puede condicionar la salida del list-comprenhension
+# usando IF y ELSE 
+# receta: [value_if_true if condicion else value_else for item in iterable]
+["aprobado" if calificacion > 3.0 else "reprobado" for calificacion in calificaciones]
+```
+
+```python
+reviews = {
+    "producto_A": 1,
+    "producto_B": 5,
+    "producto_C": 3,
+    "producto_D": 2,
+    "producto_E": 4
+}
+
+{
+    producto: {
+        "estrellas": estrellas,
+        "renovar": True if estrellas >= 3 else False 
+    }
+    for producto, estrellas in reviews.items()
+}
+```
+
+```python
+# minería de texto básica
+frase = "hoy es 16 de marzo y mañana es 17 de marzo de 2026"
+
+# tokenización: extraer unidades funcionales del texto (palabras, signos de puntuación, etc)
+tokens = frase.split()
+
+# determinar si un token es númerico o alfabetico, y entregar una salida como esta:
+# [(toke_1, num/alpha), (token_2, num/alpha), ...]
+tokens_analizados = [(token, "numeric") if token.isnumeric() else (token, "alpha") for token in tokens]
+tokens_analizados
+```
+
+## 8. Funciones
+
+Las **funciones** nos permiten "empaquetar" código para reutilizarlo y organizar mejor la lógica que estamos desarrollando.
+
+Las funciones pueden recibir valores de entrada y salida; se les suele llamar "argumentos".
+
+La estructura general de una función es la siguiente:
+
+```python
+def function_name(<input_1>, <input_2>, ...):
+    <code>
+    return <output_1>, <output_2>, ...
+```
+
+Las funciones se invocan con el nombre de la función y pasando los argumentos de entrada separados por comas (si los tiene).
+
+### 8.1. Función sin argumentos
+
+```python
+# defininimos una función que saluda
+def saludar():
+    print("¡Hola, mundo!")
+```
+
+```python
+# invocamos la función que saluda
+saludar()
+```
+
+### 8.2. Función con Argumentos de Entrada y Salida
+
+```python
+# función con solo argumentos de entrada, no de salida
+def saluda_a_alguien(alguien):
+    print(f"Hola {alguien}!")
+
+# invocamos la función con un argumento
+saluda_a_alguien("Juan")
+```
+
+```python
+def imprimir_suma(a, b):
+    print(f"Resultado: {a + b}")
+    
+imprimir_suma(10, 20)
+```
+
+```python
+# definimos funciones para replicar el análisis de texto
+
+def tokenizar(texto, sep=" "):
+    return texto.split(sep)
+
+def basic_token_analyzer(token_list):
+    result = [
+        (token, "numeric") if token.isnumeric() else (token, "alpha")
+        for token in token_list
+    ]
+    return result
+```
+
+```python
+frase = "hoy es 16 de marzo y mañana es 17 de marzo de 2026"
+tokens = tokenizar(frase)
+tokens_analyzed = basic_token_analyzer(tokens)
+tokens_analyzed
+```
+
+```python
+# Función con múltiples argumentos de salida
+def calculos_circulo(radio):
+    pi = 3.14159
+    A = pi*radio**2
+    P = 2*pi*radio
+    return A, P
+```
+
+```python
+area, perimetro = calculos_circulo(radio=0.5)
+print(f"Area: {area}")
+print(f"Perimetro: {perimetro}")
+```
+
+### 8.3. Buenas Prácticas
+
+- Los argumentos de entrada deberían especificarse de manera explícita
+- Se sugiere usar *type hints* para indicar el tipo de los argumentos de entrada y salida
+- Se sugiere usar *docstrings* para documentar las funciones
+- Se sugiere tener presente el *scope* de la función al momento de declarar o usar variables al interior de la función
+- Estas buenas prácticas también son extendibles a la construcción de Clases en Python
+
+#### El orden si importa en las funciones
+
+```python
+def restar_numeros(a, b):
+    return a - b
+
+print(restar_numeros(10, 3))
+print(restar_numeros(3, 10))
+```
+
+```python
+# buena práctica
+print(restar_numeros(a=10, b=3))
+print(restar_numeros(b=3, a=10))
+```
+
+#### Type Hints
+
+```python
+def calculadora_salarial(horas_trabajadas: int, valor_hora: float) -> float:
+    return horas_trabajadas * valor_hora
+```
+
+```python
+def tokenizar(texto: str, sep: str = " ") -> list:
+    return texto.split(sep)
+
+def basic_token_analyzer(token_list: list) -> list:
+    result = [
+        (token, "numeric") if token.isnumeric() else (token, "alpha")
+        for token in token_list
+    ]
+    return result
+```
+
+### Docstrings
+
+- Los **docstrings** son textos que se usan para documentar el propósito de un módulo, función, o clase.
+- Se escriben entre comillas triples justo debajo de la definición de la función y al comienzo de un módulo.
+- Esta documentación se puede consultar al usar `help(nombre_funcion)` o al usar el método `__doc__` de un objeto.
+- Se recomienda usar algún estilo predefinido: estilo Google
+
+```python
+def tokenizar(texto: str, sep: str = " ") -> list:
+    """
+    Retorna una lista de los tokens que conforman el texto de entrada
+    con base en un separador dado.
+    
+    Args:
+        texto (str): texto a tokenizar
+        sep (str): separador de tokens
+
+    Returns:
+       list: lista de tokens
+    
+    """
+    return texto.split(sep)
+```
+
+```python
+help(tokenizar)
+```
+
+```python
+print(tokenizar.__doc__)
+```
+
+#### Scope de las funciones
+
+Las funciones pueden "ver" variables que están fuera de su "scope" y se debe ser precavido al respecto.
+
+```python
+recargo = 1.1
+
+def calculadora_salarial(horas_trabajadas: int, valor_hora: float) -> float:
+    salario = horas_trabajadas * valor_hora * recargo
+    return salario
+```
+
+```python
+calculadora_salarial(1, 1000)
+```
+
+Las variables que se crean al interior de una función no pueden "verse" desde afuera de ella.
+
+```python
+salario
+```
+
+## 9. Módulos, Librerías e Importaciones
+
+### 9.1. Librerías
+
+```python
+# estos son algunas librerías que comunmente se pueden importar en Python
+import math
+import random
+import os
+```
+
+```python
+# para usar alguna funcionalidad de la librería se usa una receta
+# como la siguiente
+# import <librería>
+# <libreria>.<funcionalidad>
+
+math.sqrt(100)
+```
+
+```python
+# esto genera error porque no se ha hecho la importación selectiva
+log10(1000)
+```
+
+```python
+# también es posible hacer una importación "selectiva"
+# de alguna funcionalidad desde una librería particular
+
+from math import log10
+
+log10(1000)
+```
+
+```python
+# no se recomienda hacer una importanción de este tipo:
+# from <librería> import *
+```
+
+```python
+# es posible asignar un alias a la librería al momento de definir las importaciones
+
+import math as m
+# import pandas as pd
+# imnport numpy as np
+# import seaborn as sns
+# import matplotlib.pyplot as plt
+# import plotly.express as px
+
+m.factorial(5)
+```
+
+```python
+# también se puede asignar un alias a la funcionalidad importada
+from math import factorial as fct
+
+fct(5)
+```
+
+### 9.2. Módulos Propios
+
+```python
+# consultar en que ubicación se está ejecutando el notebook
+!dir
+```
+
+```python
+# Importar módulo propio con alias
+import src.text_mining as tm
+
+tm.tokenizar_texto("Hola mundo", separador=" ")
+```
+
+```python
+# importar funcionalidad desde el módulo propio
+
+from src.text_mining import analizar_tokens
+
+tokens = ["hola", ",", "me", "llamo", "leandro"]
+analizar_tokens(tokens)
+```
+
